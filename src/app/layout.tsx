@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import { THEME_FOUC_SCRIPT } from "@concepts-run/kit";
 import { ConceptsFooter } from "@concepts-run/kit/ui";
-import { HubHeader } from "@/components/HubHeader";
+import { SiteHeader } from "@/components/SiteHeader";
+import { getSiteNavLinks, getSubjects } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -22,8 +24,7 @@ export const metadata: Metadata = {
     default: "Concepts — Visual-First Interactive Engineering Guides",
     template: "%s · Concepts",
   },
-  description:
-    "Interactive browser sandboxes, plain-English mental models, and runnable notebooks across robotics, AI, and agentic systems.",
+  description: "The home of the Concepts network — interactive browser labs, plain-English mental models, and MDX essays across AI, agentic systems, and robotics.",
 };
 
 export default function RootLayout({
@@ -31,6 +32,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const navLinks = getSiteNavLinks();
+  const subjects = getSubjects();
+
   return (
     <html
       lang="en"
@@ -43,19 +47,41 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_FOUC_SCRIPT }} />
       </head>
       <body className="flex min-h-full flex-col">
-        <HubHeader />
+        <SiteHeader navLinks={navLinks} />
         <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>
         <ConceptsFooter
           site="hub"
-          middleColumnTitle="How Every Guide Works"
+          middleColumnTitle="On This Site"
           middleColumnContent={
-            <ul className="space-y-2 text-sm text-[var(--ink-secondary)]">
-              <li>Visual intuition first, equations second</li>
-              <li>Live browser sandboxes with zero setup</li>
-              <li>Self-contained Python &amp; TypeScript labs</li>
-              <li>Plain-English definitions for every term</li>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link
+                  href="/articles"
+                  className="text-[var(--ink-secondary)] transition-colors hover:text-[var(--brand-accent)]"
+                >
+                  Articles &amp; Tutorials
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/references"
+                  className="text-[var(--ink-secondary)] transition-colors hover:text-[var(--brand-accent)]"
+                >
+                  References
+                </Link>
+              </li>
+              {subjects.map((subject) => (
+                <li key={subject.slug}>
+                  <Link
+                    href={subject.href}
+                    className="text-[var(--ink-secondary)] transition-colors hover:text-[var(--brand-accent)]"
+                  >
+                    {subject.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           }
         />
