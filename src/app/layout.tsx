@@ -4,7 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { THEME_FOUC_SCRIPT } from "@concepts-run/kit";
 import { ConceptsFooter } from "@concepts-run/kit/ui";
 import { SiteHeader } from "@/components/SiteHeader";
-import { getSiteNavLinks, getSubjects } from "@/lib/content";
+import { getSiteNavLinks } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -21,10 +21,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(`${SITE_URL}/`),
   title: {
-    default: "Concepts — Visual-First Interactive Engineering Guides",
+    default: "Concepts — Interactive Engineering Guides & Learning Platform",
     template: "%s · Concepts",
   },
-  description: "The home of the Concepts network — interactive browser labs, plain-English mental models, and MDX posts across AI, agentic systems, and robotics.",
+  description:
+    "The central hub and shared platform for AI Concepts, Agentic Concepts, and Robotics Concepts — visual-first MDX guides, browser sandboxes, curated resources, and upcoming molab notebooks.",
 };
 
 export default function RootLayout({
@@ -33,7 +34,6 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const navLinks = getSiteNavLinks();
-  const subjects = getSubjects();
 
   return (
     <html
@@ -53,35 +53,43 @@ export default function RootLayout({
         </main>
         <ConceptsFooter
           site="hub"
-          middleColumnTitle="On This Site"
+          middleColumnTitle="Platform"
           middleColumnContent={
             <ul className="space-y-2 text-sm">
+              <li>
+                <Link
+                  href="/#sites"
+                  className="text-[var(--ink-secondary)] transition-colors hover:text-[var(--brand-accent)]"
+                >
+                  Network Sites
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/notebooks"
+                  className="text-[var(--ink-secondary)] transition-colors hover:text-[var(--brand-accent)]"
+                >
+                  Notebooks (molab)
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/blog"
                   className="text-[var(--ink-secondary)] transition-colors hover:text-[var(--brand-accent)]"
                 >
-                  Blog
+                  Platform Blog
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/resources"
+                <a
+                  href="https://github.com/alchemic-studios/concepts-kit"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-[var(--ink-secondary)] transition-colors hover:text-[var(--brand-accent)]"
                 >
-                  Resources
-                </Link>
+                  @concepts-run/kit on GitHub
+                </a>
               </li>
-              {subjects.map((subject) => (
-                <li key={subject.slug}>
-                  <Link
-                    href={subject.href}
-                    className="text-[var(--ink-secondary)] transition-colors hover:text-[var(--brand-accent)]"
-                  >
-                    {subject.name}
-                  </Link>
-                </li>
-              ))}
             </ul>
           }
         />

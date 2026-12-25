@@ -4,13 +4,11 @@ import {
   filterArticlesBySubject,
   loadArticleBySlug,
   loadArticles,
-  loadResources,
 } from "@concepts-run/kit/content";
 import type { NavLinkItem } from "@concepts-run/kit/ui";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const POSTS_DIR = path.join(CONTENT_DIR, "posts");
-const RESOURCES_FILE = path.join(CONTENT_DIR, "resources.mdx");
 
 export function getPosts() {
   return loadArticles(POSTS_DIR);
@@ -28,26 +26,11 @@ export function getPostsForSubject(labelSlug: string, sublabelSlug?: string) {
   return filterArticlesBySubject(getPosts(), labelSlug, sublabelSlug);
 }
 
-export function getResources() {
-  return loadResources(RESOURCES_FILE);
-}
-
-/**
- * Builds the site's top navigation (flat, no dropdowns):
- * - Blog
- * - Any top-level Subject label discovered in MDX frontmatter
- * - Resources
- */
 export function getSiteNavLinks(): NavLinkItem[] {
-  const subjects = getSubjects();
-  const subjectLinks: NavLinkItem[] = subjects.map((subject) => ({
-    href: subject.href,
-    label: subject.name,
-  }));
-
   return [
+    { href: "/#sites", label: "Sites" },
+    { href: "/#platform", label: "Platform" },
+    { href: "/notebooks", label: "Notebooks" },
     { href: "/blog", label: "Blog" },
-    ...subjectLinks,
-    { href: "/resources", label: "Resources" },
   ];
 }
