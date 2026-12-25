@@ -5,9 +5,9 @@ import { usePathname } from "next/navigation";
 import { ConceptsHeader, type NavLinkItem } from "@concepts-run/kit/ui";
 
 const NAV_LINKS: readonly NavLinkItem[] = [
-  { href: "/", label: "Network" },
+  { href: "/#sites", label: "Network" },
+  { href: "/#map", label: "How It Connects" },
   { href: "/#philosophy", label: "Philosophy" },
-  { href: "/#sites", label: "Guides" },
 ];
 
 export function HubHeader() {
