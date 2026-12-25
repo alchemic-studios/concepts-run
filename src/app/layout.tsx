@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     default: "Concepts — Visual-First Interactive Engineering Guides",
     template: "%s · Concepts",
   },
-  description: "The home of the Concepts network — interactive browser labs, plain-English mental models, and MDX essays across AI, agentic systems, and robotics.",
+  description: "The home of the Concepts network — interactive browser labs, plain-English mental models, and MDX posts across AI, agentic systems, and robotics.",
 };
 
 export default function RootLayout({
@@ -58,10 +58,10 @@ export default function RootLayout({
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
-                  href="/articles"
+                  href="/blog"
                   className="text-[var(--ink-secondary)] transition-colors hover:text-[var(--brand-accent)]"
                 >
-                  Articles &amp; Tutorials
+                  Blog
                 </Link>
               </li>
               <li>
