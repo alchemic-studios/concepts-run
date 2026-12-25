@@ -29,7 +29,7 @@ export function getPostsForSubject(labelSlug: string, sublabelSlug?: string) {
 export function getSiteNavLinks(): NavLinkItem[] {
   return [
     { href: "/#sites", label: "Sites" },
-    { href: "/#platform", label: "Platform" },
+    { href: "/#platform", label: "Roadmap" },
     { href: "/notebooks", label: "Notebooks" },
     { href: "/blog", label: "Blog" },
   ];

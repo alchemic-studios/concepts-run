@@ -2,10 +2,10 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  Blocks,
-  BookOpen,
+  Compass,
   FlaskConical,
-  FolderTree,
+  KeyRound,
+  SlidersHorizontal,
   TerminalSquare,
 } from "lucide-react";
 import { CONCEPTS_SUBSITES, type ConceptsSiteId } from "@concepts-run/kit";
@@ -30,34 +30,34 @@ const SITE_DETAILS: Record<
   },
 };
 
-const PLATFORM_FEATURES = [
+const UPCOMING_FEATURES = [
   {
-    icon: Blocks,
-    title: "MDX + Custom Interactive Labs",
-    badge: "Live",
+    icon: KeyRound,
+    title: "Unified Sign-On",
+    status: "Planned",
     description:
-      "Every post is authored in MDX with shared editorial primitives (<Callout>, <SandboxFrame>, <QuickCheck>) and domain-specific browser sandboxes.",
-  },
-  {
-    icon: FolderTree,
-    title: "Subject & Sublabel Taxonomy",
-    badge: "Live",
-    description:
-      "Labeling a post with a subject and optional sublabel automatically builds each site's navigation and structured topic pages.",
-  },
-  {
-    icon: BookOpen,
-    title: "Curated Resource Directories",
-    badge: "Live",
-    description:
-      "Every domain site maintains a high-signal /resources directory pointing to the best external courses, textbooks, papers, and tools.",
+      "Sign in once on concepts.run to sync your reading progress, bookmarks, and completed tutorials seamlessly across AI, Agentic, and Robotics Concepts.",
   },
   {
     icon: FlaskConical,
-    title: "Hosted molab Notebooks",
-    badge: "Roadmap",
+    title: "marimo / molab Hub",
+    status: "Planned",
     description:
-      "Soon, concepts.run will host reactive marimo / molab Python notebooks so readers can run, tweak, and fork real code right next to every concept with zero local setup.",
+      "Run and fork interactive, reactive Python notebooks directly in the browser — paired with guides across every Concepts site with zero local setup.",
+  },
+  {
+    icon: SlidersHorizontal,
+    title: "Interactive Browser Sandboxes",
+    status: "In Progress",
+    description:
+      "Hands-on visual labs embedded directly inside tutorials so you can drag parameters, step through loops, and build intuition before diving into equations.",
+  },
+  {
+    icon: Compass,
+    title: "Cross-Domain Learning Paths",
+    status: "Planned",
+    description:
+      "Structured paths connecting core AI architectures, agentic control loops, and embodied robotics into one continuous learning journey.",
   },
 ];
 
@@ -75,18 +75,18 @@ export default function HomePage() {
                 aria-hidden="true"
                 className="h-2 w-2 rounded-full bg-[var(--brand-accent)]"
               />
-              <span>concepts.run · Network Hub &amp; Shared Platform</span>
+              <span>concepts.run · Interactive Learning Platform</span>
             </div>
 
             <h1 className="text-4xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-5xl">
-              Visual-first engineering guides — built on one shared platform.
+              Visual-first guides for AI, agents, and robotics.
             </h1>
 
             <p className="text-lg leading-relaxed text-[var(--ink-secondary)]">
               <strong className="font-semibold text-[var(--ink-primary)]">
                 concepts.run
               </strong>{" "}
-              is the central home and shared engine behind{" "}
+              is the central home and upcoming learning platform for{" "}
               <strong className="font-medium text-[var(--ink-primary)]">
                 AI Concepts
               </strong>
@@ -98,8 +98,8 @@ export default function HomePage() {
               <strong className="font-medium text-[var(--ink-primary)]">
                 Robotics Concepts
               </strong>{" "}
-              — pairing MDX explainers, interactive browser labs, curated
-              resources, and upcoming runnable notebooks.
+              — built to help engineers build real intuition through visuals,
+              curated resources, and live code.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -115,7 +115,7 @@ export default function HomePage() {
                 className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-card)] px-4 py-2.5 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)]"
               >
                 <TerminalSquare className="h-4 w-4" aria-hidden="true" />
-                <span>Notebooks Roadmap (molab)</span>
+                <span>marimo / molab Hub</span>
               </Link>
             </div>
           </div>
@@ -130,13 +130,12 @@ export default function HomePage() {
               The Network
             </p>
             <h2 className="text-2xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-3xl">
-              Three focused domains, one consistent experience
+              Three focused domains, one home
             </h2>
           </div>
           <p className="max-w-md text-sm text-[var(--ink-secondary)]">
-            Every site shares the same design grammar, MDX post engine, and
-            curated resources layout — with its own domain accent and
-            interactive components.
+            Dive into any domain below — each site pairs plain-English visual
+            explainers with a curated directory of external learning resources.
           </p>
         </div>
 
@@ -214,7 +213,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Platform & molab */}
+      {/* Upcoming Platform Features */}
       <section
         id="platform"
         className="border-t border-[var(--border-subtle)] bg-[var(--surface-subtle)]/40"
@@ -222,25 +221,21 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div className="max-w-2xl space-y-2">
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--brand-accent)]">
-              The Platform
+              On the Roadmap
             </p>
             <h2 className="text-2xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-3xl">
-              One shared toolkit powering every Concepts site
+              What&apos;s coming to the Concepts platform
             </h2>
             <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
-              All sites share{" "}
-              <code className="rounded bg-[var(--surface-code)] px-1.5 py-0.5 font-mono text-xs">
-                @concepts-run/kit
-              </code>{" "}
-              for brand tokens, MDX components, subject navigation, and static
-              delivery — with hosted interactive notebooks next on the roadmap.
+              We&apos;re building concepts.run into a shared interactive layer
+              for every site in the network — from single sign-on to runnable
+              cloud notebooks.
             </p>
           </div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {PLATFORM_FEATURES.map((feat) => {
+            {UPCOMING_FEATURES.map((feat) => {
               const Icon = feat.icon;
-              const isRoadmap = feat.badge === "Roadmap";
               return (
                 <div
                   key={feat.title}
@@ -250,14 +245,8 @@ export default function HomePage() {
                     <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--brand-accent-soft)] text-[var(--brand-accent)]">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </div>
-                    <span
-                      className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${
-                        isRoadmap
-                          ? "border-[var(--brand-accent)]/35 bg-[var(--brand-accent-soft)] text-[var(--brand-accent)]"
-                          : "border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                      }`}
-                    >
-                      {feat.badge}
+                    <span className="rounded-full border border-[var(--brand-accent)]/35 bg-[var(--brand-accent-soft)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--brand-accent)]">
+                      {feat.status}
                     </span>
                   </div>
                   <h3 className="text-base font-semibold text-[var(--ink-primary)]">
@@ -271,26 +260,26 @@ export default function HomePage() {
             })}
           </div>
 
-          {/* molab Callout Banner */}
+          {/* marimo / molab Hub Banner */}
           <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 sm:flex-row sm:items-center">
             <div className="space-y-1">
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--brand-accent)]">
-                Coming to concepts.run
+                Upcoming · marimo / molab Hub
               </p>
               <h3 className="text-base font-semibold text-[var(--ink-primary)]">
-                Run interactive molab / marimo notebooks directly in your browser
+                Run live Python notebooks right alongside every concept
               </h3>
               <p className="max-w-2xl text-sm text-[var(--ink-secondary)]">
-                We&apos;re designing concepts.run to host reactive Python
-                notebooks paired with posts across AI, Agentic, and Robotics
-                Concepts — zero installs, instant sliders, real code.
+                Hosted reactive notebooks on concepts.run will let you launch,
+                tweak, and fork real code from AI, Agentic, and Robotics
+                Concepts without installing anything locally.
               </p>
             </div>
             <Link
               href="/notebooks"
               className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[var(--brand-accent)] px-4 py-2.5 text-xs font-medium text-white transition-opacity hover:opacity-90"
             >
-              <span>See notebook plans</span>
+              <span>Explore notebook plans</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
