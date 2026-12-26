@@ -2,11 +2,9 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
+  BookOpen,
   Compass,
-  FlaskConical,
-  KeyRound,
   SlidersHorizontal,
-  TerminalSquare,
 } from "lucide-react";
 import { CONCEPTS_SUBSITES, type ConceptsSiteId } from "@concepts-run/kit";
 import { ConceptsMark } from "@concepts-run/kit/ui";
@@ -30,34 +28,24 @@ const SITE_DETAILS: Record<
   },
 };
 
-const UPCOMING_FEATURES = [
+const PRINCIPLES = [
   {
-    icon: KeyRound,
-    title: "Unified Sign-On",
-    status: "Planned",
+    icon: Compass,
+    title: "Visual intuition first",
     description:
-      "Sign in once on concepts.run to sync your reading progress, bookmarks, and completed tutorials seamlessly across AI, Agentic, and Robotics Concepts.",
-  },
-  {
-    icon: FlaskConical,
-    title: "marimo / molab Hub",
-    status: "Planned",
-    description:
-      "Run and fork interactive, reactive Python notebooks directly in the browser — paired with guides across every Concepts site with zero local setup.",
+      "Plain-English mental models and diagrams first — with equations and code right behind them once the core idea clicks.",
   },
   {
     icon: SlidersHorizontal,
-    title: "Interactive Browser Sandboxes",
-    status: "In Progress",
+    title: "Runs right in your browser",
     description:
-      "Hands-on visual labs embedded directly inside tutorials so you can drag parameters, step through loops, and build intuition before diving into equations.",
+      "Interactive demos and sandboxes run client-side in the browser — zero installs, zero accounts, and instant experimentation.",
   },
   {
-    icon: Compass,
-    title: "Cross-Domain Learning Paths",
-    status: "Planned",
+    icon: BookOpen,
+    title: "Curated learning resources",
     description:
-      "Structured paths connecting core AI architectures, agentic control loops, and embodied robotics into one continuous learning journey.",
+      "Every domain maintains a high-signal directory of the best free courses, textbooks, papers, and tools from across the web.",
   },
 ];
 
@@ -75,7 +63,7 @@ export default function HomePage() {
                 aria-hidden="true"
                 className="h-2 w-2 rounded-full bg-[var(--brand-accent)]"
               />
-              <span>concepts.run · Interactive Learning Platform</span>
+              <span>concepts.run · Interactive Engineering Guides</span>
             </div>
 
             <h1 className="text-4xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-5xl">
@@ -86,7 +74,7 @@ export default function HomePage() {
               <strong className="font-semibold text-[var(--ink-primary)]">
                 concepts.run
               </strong>{" "}
-              is the central home and upcoming learning platform for{" "}
+              is the home of{" "}
               <strong className="font-medium text-[var(--ink-primary)]">
                 AI Concepts
               </strong>
@@ -98,8 +86,8 @@ export default function HomePage() {
               <strong className="font-medium text-[var(--ink-primary)]">
                 Robotics Concepts
               </strong>{" "}
-              — built to help engineers build real intuition through visuals,
-              curated resources, and live code.
+              — focused on teaching hard systems directly in the browser through
+              clear visuals, interactive labs, and curated resources.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -111,11 +99,10 @@ export default function HomePage() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <Link
-                href="/notebooks"
+                href="/blog"
                 className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-card)] px-4 py-2.5 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)]"
               >
-                <TerminalSquare className="h-4 w-4" aria-hidden="true" />
-                <span>marimo / molab Hub</span>
+                <span>Read Blog</span>
               </Link>
             </div>
           </div>
@@ -213,89 +200,52 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Upcoming Platform Features */}
-      <section
-        id="platform"
-        className="border-t border-[var(--border-subtle)] bg-[var(--surface-subtle)]/40"
-      >
+      {/* How We Teach */}
+      <section className="border-t border-[var(--border-subtle)] bg-[var(--surface-subtle)]/40">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div className="max-w-2xl space-y-2">
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--brand-accent)]">
-              On the Roadmap
+              Philosophy
             </p>
             <h2 className="text-2xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-3xl">
-              What&apos;s coming to the Concepts platform
+              Visual intuition first — right in the browser
             </h2>
-            <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
-              We&apos;re building concepts.run into a shared interactive layer
-              for every site in the network — from single sign-on to runnable
-              cloud notebooks.
-            </p>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {UPCOMING_FEATURES.map((feat) => {
-              const Icon = feat.icon;
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {PRINCIPLES.map((item) => {
+              const Icon = item.icon;
               return (
                 <div
-                  key={feat.title}
+                  key={item.title}
                   className="space-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 shadow-xs"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--brand-accent-soft)] text-[var(--brand-accent)]">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </div>
-                    <span className="rounded-full border border-[var(--brand-accent)]/35 bg-[var(--brand-accent-soft)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--brand-accent)]">
-                      {feat.status}
-                    </span>
+                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--brand-accent-soft)] text-[var(--brand-accent)]">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <h3 className="text-base font-semibold text-[var(--ink-primary)]">
-                    {feat.title}
+                    {item.title}
                   </h3>
                   <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                    {feat.description}
+                    {item.description}
                   </p>
                 </div>
               );
             })}
           </div>
-
-          {/* marimo / molab Hub Banner */}
-          <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 sm:flex-row sm:items-center">
-            <div className="space-y-1">
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--brand-accent)]">
-                Upcoming · marimo / molab Hub
-              </p>
-              <h3 className="text-base font-semibold text-[var(--ink-primary)]">
-                Run live Python notebooks right alongside every concept
-              </h3>
-              <p className="max-w-2xl text-sm text-[var(--ink-secondary)]">
-                Hosted reactive notebooks on concepts.run will let you launch,
-                tweak, and fork real code from AI, Agentic, and Robotics
-                Concepts without installing anything locally.
-              </p>
-            </div>
-            <Link
-              href="/notebooks"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[var(--brand-accent)] px-4 py-2.5 text-xs font-medium text-white transition-opacity hover:opacity-90"
-            >
-              <span>Explore notebook plans</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* Platform Blog (only shown when posts exist) */}
+      {/* Blog (only shown when posts exist) */}
       {recentPosts.length > 0 && (
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div className="flex items-end justify-between gap-4">
             <div className="space-y-1">
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--brand-accent)]">
-                Platform Blog
+                Blog
               </p>
               <h2 className="text-2xl font-semibold tracking-tight text-[var(--ink-primary)]">
-                Latest Updates
+                Latest Posts
               </h2>
             </div>
             <Link

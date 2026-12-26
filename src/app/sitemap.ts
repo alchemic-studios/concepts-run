@@ -7,7 +7,6 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const base: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, lastModified: new Date(), priority: 1 },
-    { url: `${SITE_URL}/notebooks/`, lastModified: new Date(), priority: 0.9 },
     { url: `${SITE_URL}/blog/`, lastModified: new Date(), priority: 0.8 },
   ];
 

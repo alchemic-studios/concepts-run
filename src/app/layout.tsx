@@ -21,11 +21,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(`${SITE_URL}/`),
   title: {
-    default: "Concepts — Interactive Engineering Guides & Learning Platform",
+    default: "Concepts — Visual-First Interactive Engineering Guides",
     template: "%s · Concepts",
   },
   description:
-    "The central hub and shared platform for AI Concepts, Agentic Concepts, and Robotics Concepts — visual-first MDX guides, browser sandboxes, curated resources, and upcoming molab notebooks.",
+    "The central hub for AI Concepts, Agentic Concepts, and Robotics Concepts — visual-first guides, browser sandboxes, and curated learning resources.",
 };
 
 export default function RootLayout({
@@ -58,7 +58,7 @@ export default function RootLayout({
         </main>
         <ConceptsFooter
           site="hub"
-          middleColumnTitle="Platform"
+          middleColumnTitle="Explore"
           middleColumnContent={
             <ul className="space-y-2 text-sm">
               <li>
@@ -66,15 +66,7 @@ export default function RootLayout({
                   href="/#sites"
                   className="text-[var(--ink-secondary)] transition-colors hover:text-[var(--brand-accent)]"
                 >
-                  Network Sites
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/notebooks"
-                  className="text-[var(--ink-secondary)] transition-colors hover:text-[var(--brand-accent)]"
-                >
-                  Notebooks (molab)
+                  Concepts Sites
                 </Link>
               </li>
               <li>
@@ -82,17 +74,17 @@ export default function RootLayout({
                   href="/blog"
                   className="text-[var(--ink-secondary)] transition-colors hover:text-[var(--brand-accent)]"
                 >
-                  Platform Blog
+                  Blog
                 </Link>
               </li>
               <li>
                 <a
-                  href="https://github.com/alchemic-studios/concepts-kit"
+                  href="https://github.com/alchemic-studios"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[var(--ink-secondary)] transition-colors hover:text-[var(--brand-accent)]"
                 >
-                  @concepts-run/kit on GitHub
+                  Alchemic Studios on GitHub
                 </a>
               </li>
             </ul>
