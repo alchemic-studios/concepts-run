@@ -30,5 +30,6 @@ export function getSiteNavLinks(): NavLinkItem[] {
   return [
     { href: "/#sites", label: "Sites" },
     { href: "/blog", label: "Blog" },
+    { href: "/glossary", label: "Glossary" },
   ];
 }

@@ -90,6 +90,14 @@ export default function RootLayout({
                 </Link>
               </li>
               <li>
+                <Link
+                  href="/glossary"
+                  className="text-[var(--ink-secondary)] transition-colors hover:text-[var(--brand-accent)]"
+                >
+                  Glossary
+                </Link>
+              </li>
+              <li>
                 <a
                   href="https://github.com/alchemic-studios"
                   target="_blank"
